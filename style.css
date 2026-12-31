@@ -1,0 +1,47 @@
+:root{color-scheme:light;--bg:#fff0f3;--card:#fff;--ink:#3a0d24;--pink:#c2255c;--gold:#9a5b00;--on:#fff;--paper:#fffaf5;--pink2:#ffb3cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#220817;--card:#3a1029;--ink:#ffeef3;--pink:#ff8fb8;--gold:#ffc46b;--on:#220817}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#220817;--card:#3a1029;--ink:#ffeef3;--pink:#ff8fb8;--gold:#ffc46b;--on:#220817}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 'Baloo 2',system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{max-width:640px;margin:auto;padding:16px}section{margin:56px 0}
+h1{font-size:clamp(2.4rem,11vw,4rem);line-height:1.05;margin:16px 0;font-weight:800;color:var(--pink)}h2{font-size:1.6rem;line-height:1.2;margin:0 0 12px}
+button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}button:focus-visible,.pol:focus-visible{outline:3px solid var(--gold)}
+.btn{background:var(--pink);color:var(--on);padding:10px 22px;border-radius:99px;font-weight:800}
+.box{background:var(--card);border-radius:22px;padding:20px;border:2px dashed var(--pink)}
+.hand{font-family:Kalam,cursive;font-size:1.2rem}
+#gate{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#gift{font-size:9rem}#gift.shake{animation:sh .4s}@keyframes sh{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg) scale(1.15)}}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#bar{position:fixed;right:10px;bottom:10px;margin-bottom:env(safe-area-inset-bottom,0px);z-index:4;display:flex;gap:8px}#bar>*{background:var(--card);border:2px solid var(--pink);border-radius:99px;padding:6px 14px}
+.face{width:230px;height:230px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:8px solid var(--pink2)}
+#count{font-size:1.7rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pol{aspect-ratio:3/4.3;perspective:800px;cursor:pointer}.pol:nth-child(odd){rotate:-2deg}.pol:nth-child(even){rotate:2deg}.pol:last-child{grid-column:1/-1;width:60%;justify-self:center}
+.in{position:relative;height:100%;transition:transform .7s;transform-style:preserve-3d}.flip .in{transform:rotateY(180deg)}
+.in>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:#3a0d24;padding:8px;border-radius:6px;box-shadow:0 6px 16px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.in img{width:100%;height:100%;min-height:0;object-fit:cover}.in>.bk{transform:rotateY(180deg)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.months button{background:var(--card);border-radius:14px;padding:10px 0}.months button.seen{background:var(--pink);color:var(--on)}
+#scr{position:relative;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}#sc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:20px}
+#bear{width:210px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}#bear.hug{transform:scale(1.15) rotate(-4deg)}
+progress{width:100%;height:16px;accent-color:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}.t{font-size:1.5rem;opacity:.55;padding:4px}.t.got{visibility:hidden}
+.heart{position:fixed;bottom:-40px;font-size:2rem;z-index:7;pointer-events:none;animation:up 3s forwards}@keyframes up{to{transform:translateY(-110vh) rotate(30deg)}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}.in,#bear{transition:none}}
+[hidden]{display:none!important}
+body{background:radial-gradient(circle at 15% 0,#ff4f8b40,transparent 45%),radial-gradient(circle at 95% 35%,#ffb34730,transparent 40%),var(--bg)}
+h2{font-family:Kalam,cursive}.box{box-shadow:0 12px 30px #0003}main{position:relative;z-index:2}
+.face{box-shadow:0 0 55px #ff4f8baa;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+#petals span{position:fixed;top:-40px;pointer-events:none;opacity:.55;animation:fall linear infinite}@keyframes fall{to{transform:translate(60px,115vh) rotate(360deg)}}
+#film{position:fixed;inset:0;z-index:6;background:#12040c;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#fi{width:min(100%,440px);height:100%;object-fit:cover;object-position:50% 20%}
+.k0{animation:k0 3.4s both}.k1{animation:k1 3.4s both}.k2{animation:k2 3.4s both}
+@keyframes k0{0%{opacity:0;transform:scale(1.3)}15%{opacity:1}100%{transform:scale(1)}}
+@keyframes k1{0%{opacity:0;transform:translateX(45%) rotate(7deg)}18%{opacity:1;transform:scale(1.04)}100%{transform:translateX(-3%) scale(1.14)}}
+@keyframes k2{0%{opacity:0;transform:scale(.55) rotate(-9deg);filter:blur(12px)}20%{opacity:1;transform:none;filter:none}100%{transform:scale(1.12)}}
+#fc{position:absolute;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));font:700 1.7rem/1.3 Kalam,cursive;text-shadow:0 2px 12px #000,0 0 4px #000}
+.cap{animation:cap .8s .4s both}@keyframes cap{from{opacity:0;transform:translateY(24px)}}
+#fp{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:4px}#fp i{flex:1;height:4px;background:#fff4;overflow:hidden}#fp i.done{background:#fff}#fp i.on::after{content:'';display:block;height:100%;background:#fff;animation:fill 3.4s linear both}@keyframes fill{from{width:0}}
+#fs{position:absolute;z-index:3;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#fe{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#12040cbb}#fe h1{color:#ff8fb8}
+#sky{width:100%;background:#160722;border-radius:22px}#sky text{font-size:36px;text-anchor:middle;fill:#77618f;cursor:pointer}#sky text.lit{fill:#ffd36e}
+#sky path{fill:none;stroke:#ff8fb8;stroke-width:3;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2.5s}#sky.full path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){#petals{display:none}.face,.k0,.k1,.k2,.cap{animation:none}}
