@@ -10,7 +10,7 @@ const cv=$('fx'),c=cv.getContext('2d');let ps=[],run=false;
 function boom(x=Math.random()*innerWidth,y=innerHeight*(.15+Math.random()*.4)){cv.width=innerWidth;cv.height=innerHeight;const col=R(['#ff4f8b','#ffc14d','#7ee0c3','#b98cff']);for(let i=0;i<60;i++){const a=Math.random()*6.28,s=Math.random()*5+1;ps.push({x,y,u:Math.cos(a)*s,v:Math.sin(a)*s,l:60,col})}if(!run){run=true;draw()}}
 function draw(){c.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.l-->0);ps.forEach(p=>{p.x+=p.u;p.y+=p.v;p.v+=.07;c.globalAlpha=p.l/60;c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,3,0,7);c.fill()});if(ps.length)requestAnimationFrame(draw);else run=false}
 function party(){for(let i=0;i<6;i++)setTimeout(boom,i*350);hearts(20)}
-const SONG='';
+const SONG='lae-dooba_0aNeBatB.mp3';
 let ac,tm,au,on=false,n=0;const notes=[523,659,784,880,784,659,587,698,880,1047,880,698];
 let buf,src;
 function music(v){on=v;clearInterval(tm);if(src){src.stop();src=null}const lab=s=>$('mu').textContent=s?'🔊 Music':'🔇 Music';lab(v);if(SONG){au=au||Object.assign(new Audio(SONG),{loop:true});if(v)au.play().catch(()=>{on=false;lab(false)});else au.pause();return}if(!v)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(buf){src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.connect(ac.destination);src.start();return}tm=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=notes[n++%12];g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1)},380)}
